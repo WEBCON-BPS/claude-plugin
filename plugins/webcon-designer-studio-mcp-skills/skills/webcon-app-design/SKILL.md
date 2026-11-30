@@ -45,7 +45,7 @@ Write one plan with the [plan template](plan-template.md). The plan must be comp
 
 # Rules
 
-- Apply the conventions. If `design-defaults.md` has no section for a decision (for example form layout or field matrix), use the section of the [configuration conventions proposal](../webcon-env-setup/configuration-conventions-proposal.md) and name the proposal sections you used in the plan header (one line, not one open decision per section). Write a deviation from `design-defaults.md` only in the section "Deviations from design defaults", with its reason.
+- Apply only `design-defaults.md`. Do not read the configuration conventions proposal. If `design-defaults.md` has no section for a decision (for example form layout or field matrix), decide it in the design and write it as an `open decision`. Write a deviation from `design-defaults.md` only in the section "Deviations from design defaults", with its reason.
 - Do not copy server facts into the plan as rules. The build reads `mcp-notes.md` itself. The plan gives only the expected validation entries and the manual tasks that follow from them.
 - The plan does not tell the build when to stop or publish: the mode and the checkpoints of `webcon-app-build` decide this.
 - If the `webcon-manual-tasks` skill is available, write the manual task lines in its format.

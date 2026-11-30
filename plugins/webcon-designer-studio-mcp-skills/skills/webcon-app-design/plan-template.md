@@ -12,7 +12,7 @@ Not in this template: presentation layer (reports, views, start page, dashboards
 
 - Sources: `<files, sections, versions>`.
 - Environment: `<connector name>` (row in `environments.md`), mode `<strict | balanced=N | full>`.
-- Design defaults: `design-defaults.md`, as of `<date of the file>`. Proposal sections used where `design-defaults.md` has no section: `<names>`.
+- Design defaults: `design-defaults.md`, as of `<date of the file>`.
 - Status: `draft` or `approved <date>`.
 
 # Analysis
