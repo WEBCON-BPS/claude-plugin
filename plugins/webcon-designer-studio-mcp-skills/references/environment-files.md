@@ -5,7 +5,7 @@ The default location is `webcon-environment/` in the working directory. If the t
 | File | Written by | Read by |
 |---|---|---|
 | [`design-defaults.md`](#design-defaultsmd) | `webcon-env-setup` | `webcon-env-setup`, `webcon-app-design`, `webcon-app-build` |
-| [`environments.md`](#environmentsmd) | `webcon-env-setup` | `webcon-env-setup`, `webcon-app-design`, `webcon-app-build` |
+| [`environments.md`](#environmentsmd) | `webcon-env-setup`; `webcon-app-build` updates the URL and type of a row after the user confirms them | `webcon-env-setup`, `webcon-app-design`, `webcon-app-build` |
 | [`observed-conventions.md`](#observed-conventionsmd) | `webcon-env-discover` (also run by `webcon-env-setup`) | `webcon-env-setup` |
 | [`mcp-notes.md`](#mcp-notesmd) | `webcon-app-build` | `webcon-app-design`, `webcon-app-build`, `webcon-env-discover` |
 
@@ -31,7 +31,7 @@ The conventions that the maintainers of an environment use, read from its publis
 
 ## `environments.md`
 
-One row per MCP connector. Keep other connector rows when adding a row. Only `webcon-env-setup` adds rows, after it checks the connection.
+One row per MCP connector. Keep other connector rows when adding a row. Only `webcon-env-setup` adds rows, after it checks the connection. Before a publish, `webcon-app-build` compares the Server URL with the active URL of the connector; if the user confirms other values, it updates the row in place.
 
 ```markdown
 | MCP server name | Server URL | Type | Default mode |

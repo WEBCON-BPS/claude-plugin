@@ -17,7 +17,7 @@ Order of use: `webcon-env-setup` (once) → `webcon-app-design` (per application
 
 ### Conventions and plans
 
-Conventions (`design-defaults.md`) are the choices of your team: names, modelling, form layout, field matrix, task assignment, diagram layout, documentation. The plugin only proposes them ([configuration conventions proposal](skills/webcon-env-setup/configuration-conventions-proposal.md)); in the walkthrough of `webcon-env-setup`, your team keeps, changes or removes each section. They apply to all applications.
+Conventions (`design-defaults.md`) are the choices of your team: names, modelling, form layout, field matrix, task assignment, diagram layout, documentation. The plugin only proposes them ([configuration conventions proposal](skills/webcon-env-setup/configuration-conventions-proposal.md)); in the walkthrough of `webcon-env-setup`, your team keeps, changes or removes each section. They apply to all applications. The design and the build use only `design-defaults.md`, never the proposal: a removed section gives no default.
 
 A plan is the design of one application: processes, steps, fields, rules, automations, manual tasks and build groups. `webcon-app-design` writes it with a fixed procedure and applies the conventions. The plan records only the deviations from them.
 

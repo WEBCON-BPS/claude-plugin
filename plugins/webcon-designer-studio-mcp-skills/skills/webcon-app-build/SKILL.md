@@ -13,7 +13,7 @@ Part A tells how to work. Part B tells what are the constraints and limitations 
   - Environment type and default mode: the row of this connector in `webcon-environment/environments.md`. No row, no DesignerStudio tools, or auth errors: stop and tell the user to run `/webcon-designer-studio-mcp-skills:webcon-env-setup` first. It connects and registers the connector.
   - Name the DesignerStudio connector and its environment row. Do not change the connector or environment without the user.
   - Read `mcp-notes.md` for server-specific facts. Record new facts in the format in the reference.
-- Names, modelling and diagram layout: use `design-defaults.md`. If it does not exist, ask the user for the language of names and use business names; suggest `/webcon-designer-studio-mcp-skills:webcon-env-setup`.
+- Names, modelling and diagram layout: use only `design-defaults.md`. Do not read the configuration conventions proposal. If `design-defaults.md` has no section for a decision, there is no default: use the plan, or ask the user. If the file does not exist, ask the user for the language of names and use business names; suggest `/webcon-designer-studio-mcp-skills:webcon-env-setup`.
 - Use the [example application descriptions](examples/README.md) as a model when the user asks for an example description or a test build.
 
 # Part A. Guidance
@@ -29,9 +29,9 @@ Part A tells how to work. Part B tells what are the constraints and limitations 
 
 - `get_current_design_session` gives the session for all calls. It is the draft of the user in Designer Studio: one per user, shared with the user, and a publish sends ALL its pending changes.
 - Start of the build: no pending changes of other work (empty `changes` in `get_current_design_session`) and an empty `get_validation_state`. Else ask the user to publish or discard the other work first.
-- Checkpoint at the end of each group: `get_validation_state` → fix what a tool can fix → run it again → M = open manual tasks. M = 0: publish (type `prod` or unknown: ask first). Publish at each clean checkpoint: a reset of the session removes all drafts, a published group stays.
-- An entry is from this build only if its GUID or its `ownerId` is in `guids.md`. Record each `created.ruleGuid` there too. Other entries are foreign (not made by this build): a manual task for the user, never a fix.
-- Other clients (Designer Studio, other MCP clients) can write to the same session during the build. Read `get_current_design_session` again right before each publish; if a change is not from this build, ask the user first.
+- Checkpoint at the end of each group: `get_validation_state` → fix what a tool can fix → run it again → M = open manual tasks. M = 0: do the checks in [safe publish rules](safe-publish-rules.md), then publish. Publish at each clean checkpoint: a reset of the session removes all drafts, a published group stays.
+- Record each `created.ruleGuid` in `guids.md`. A validation entry on an object that is not in `guids.md` is a manual task for the user, never a fix.
+- Other clients (Designer Studio, other MCP clients) can write to the same session during the build. The publish sends their changes too: the [safe publish rules](safe-publish-rules.md) tell how to get the consent of the user.
 - Only your own `get_validation_state` is a verdict. A tool `ok` or a subagent report is not. A shorter list with no change from you is not a fix.
 - To find the change that made an entry: `undo_change` N times, then `redo_change` N times, with no new change between. `undo_all_changes` cannot be reversed and removes the changes of the user too.
 - Probes (unknown keys or values): only when the session has no pending build work. Undo them after. A bad probe can break deletes for the whole session.
